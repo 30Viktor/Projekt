@@ -1,0 +1,454 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #0d0d0d;
+    color: #e6e6e6;
+    line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #000;
+    min-width:auto ;
+    padding: 18px 0;
+    border-bottom: 2px solid #d4af37;
+    box-shadow: 0 0 15px rgba(212,175,55,0.4);
+}
+
+.header-content {
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-content p {
+    font-size: 18px;
+    color: #d4af37;
+    font-weight: bold;
+}
+
+.main-nav a {
+    color: #e6e6e6;
+    margin-left: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.25s;
+    padding-bottom: 3px;
+    border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover {
+    color: #d4af37;
+    border-bottom: 2px solid #d4af37;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+}
+
+/* ===== GRID AUT ===== */
+.film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.film-card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(212,175,55,0.15);
+    transition: 0.3s;
+    border: 1px solid #333;
+}
+
+.film-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 25px rgba(212,175,55,0.35);
+}
+
+.film-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.film-card-content {
+    padding: 15px;
+}
+
+.film-card-content h3 {
+    margin-bottom: 8px;
+    color: #d4af37;
+}
+
+.film-card-content p {
+    color: #ccc;
+}
+
+.film-card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===== SZCZEGÓŁY AUTA ===== */
+.details-layout {
+    display: flex;
+    gap: 40px;
+    margin-top: 25px;
+}
+
+.poster img {
+    width: 380px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(212,175,55,0.25);
+}
+
+.info {
+    flex: 1;
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+.info-table th {
+    text-align: left;
+    padding: 10px;
+    background: #222;
+    width: 180px;
+    color: #d4af37;
+}
+
+.info-table td {
+    padding: 10px;
+    background: #111;
+    color: #ccc;
+}
+
+/* ===== PRZYCISKI ===== */
+button, .btn {
+    background: #d4af37;
+    color: #000;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.25s;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:hover, .btn:hover {
+    background: #b8922b;
+}
+
+.delete-btn {
+    background: #b30000;
+    color: #fff;
+}
+
+.delete-btn:hover {
+    background: #ff3333;
+}
+
+/* ===== RECENZJE ===== */
+.recenzja {
+    background: #1a1a1a;
+    padding: 18px;
+    margin: 18px 0;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(212,175,55,0.15);
+    border: 1px solid #333;
+}
+
+.recenzja strong {
+    color: #d4af37;
+}
+
+/* ===== FORMULARZE ===== */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+input[type="email"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 20px 0;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #111;
+    color: #e6e6e6;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* ===== LINKI ===== */
+a {
+    color: #d4af37;
+    text-decoration: none;
+}
+.stars {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 5px;
+}
+
+.stars input {
+    display: none;
+}
+
+.stars label {
+    font-size: 24px;
+    color: #555;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {
+    color: #d4af37;
+}
+
+
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .details-layout {
+        flex-direction: column;
+    }
+
+    .poster img {
+        width: 100%;
+    }
+}
+
+/* ===== FORMULARZE LOGOWANIA / REJESTRACJI ===== */
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+    margin: 60px auto;
+    background: #1a1a1a;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(212,175,55,0.25);
+    border: 1px solid #333;
+    text-align: center;
+}
+
+.auth-container h1 {
+    margin-bottom: 25px;
+    color: #d4af37;
+}
+
+.auth-container form {
+    width: 100%;
+}
+
+.auth-container label {
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    color: #d4af37;
+    font-weight: bold;
+}
+
+.auth-container input[type="text"],
+.auth-container input[type="password"],
+.auth-container input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #111;
+    color: #e6e6e6;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.auth-container input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 8px rgba(212,175,55,0.4);
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 12px;
+    background: #d4af37;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.auth-container button:hover {
+    background: #b8922b;
+}
+
+.auth-container p a {
+    color: #d4af37;
+    font-weight: bold;
+}
+/* ============================================================
+   GLOBAL RESPONSIVE SYSTEM — PHONES (max 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header-content {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .main-nav a {
+        font-size: 14px;
+        margin: 0;
+    }
+
+    /* GRID AUT */
+    .film-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+    .film-card img {
+        height: 200px !important;
+    }
+
+    /* SZCZEGÓŁY AUTA */
+    .details-layout {
+        flex-direction: column !important;
+        gap: 25px;
+    }
+
+    .poster img {
+        width: 100% !important;
+    }
+
+    /* FORMULARZE */
+    .auth-container,
+    form {
+        width: 90% !important;
+        margin: auto;
+    }
+
+    input, textarea, select {
+        font-size: 15px !important;
+    }
+
+    /* TABELKI */
+    .info-table th,
+    .info-table td {
+        font-size: 14px !important;
+        padding: 8px !important;
+    }
+
+    /* RECENZJE */
+    .recenzja {
+        padding: 15px !important;
+    }
+}
+
+/* ============================================================
+   TABLETS (max 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+
+    .header-content {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .film-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+    }
+
+    .details-layout {
+        flex-direction: column !important;
+    }
+
+    .poster img {
+        width: 100% !important;
+    }
+
+    .auth-container {
+        width: 80% !important;
+    }
+}
+
+/* ============================================================
+   SMALL LAPTOPS (max 1100px)
+   ============================================================ */
+@media (max-width: 1100px) {
+
+    .film-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+    }
+
+    .details-layout {
+        gap: 30px;
+    }
+}
+
+/* ============================================================
+   LARGE MONITORS (min 1600px)
+   ============================================================ */
+@media (min-width: 1600px) {
+
+    .container {
+        max-width: 1500px !important;
+    }
+
+    .film-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+    }
+
+    .film-card img {
+        height: 230px !important;
+    }
+}
